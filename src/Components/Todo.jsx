@@ -60,7 +60,7 @@ function Todo() {
 };
   return (
     <>
-      <div className="container">
+      <div className="container todo-container">
         <div className="head">
           <h1>TO-DO LIST</h1>
         </div>

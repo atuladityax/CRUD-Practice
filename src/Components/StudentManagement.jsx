@@ -73,10 +73,10 @@ const StudentManagement = () => {
     
   return (
     <>
-        <div className="container">
+        <div className="container student-container">
             <div className="input">
                 <h2>Student Management Application</h2>
-                <form action="" onSubmit={saveDetails}>
+                <form className="student-form" action="" onSubmit={saveDetails}>
                     <input type="text" 
                      placeholder='Enter Name'
                      value={text}
@@ -98,42 +98,43 @@ const StudentManagement = () => {
                         <option value="Hindi">Hindi</option>
                         <option value="English">English</option>
                     </select>
-                    <label htmlFor="Male">Male</label>
+                    <label className="radio-option" htmlFor="Male">
+                        Male
                         <input
-                        type="radio"
-                        name="Gender"
-                        id="Male"
-                        value="Male"
-                        checked={gen === "Male"}
-                        onChange={(e) => setGen(e.target.value)}
+                            type="radio"
+                            name="Gender"
+                            id="Male"
+                            value="Male"
+                            checked={gen === "Male"}
+                            onChange={(e) => setGen(e.target.value)}
                         />
-
-                        <label htmlFor="Female">Female</label>
+                    </label>
+                    <label className="radio-option" htmlFor="Female">
+                        Female
                         <input
-                        type="radio"
-                        name="Gender"
-                        id="Female"
-                        value="Female"
-                        checked={gen === "Female"}
-                        onChange={(e) => setGen(e.target.value)}
+                            type="radio"
+                            name="Gender"
+                            id="Female"
+                            value="Female"
+                            checked={gen === "Female"}
+                            onChange={(e) => setGen(e.target.value)}
                         />
+                    </label>
                      <button type='submit'>{id == null ? "Add Student" : "Update"}</button>
                 </form>
             </div>
         </div>
-        <ol>
-            {stuList.map((item,index) => (
-               <div key={index} >
-                 <li key={index}>
-                    <span>{item.name}</span>
-                    <span>{item.age}</span>
-                    <span>{item.email}</span>
-                    <span>{item.course}</span>
-                    <span>{item.gender}</span>
+        <ol className="student-list">
+            {stuList.map((item) => (
+                <li key={item.id}>
+                    <span><strong>Name</strong>{item.name}</span>
+                    <span><strong>Age</strong>{item.age}</span>
+                    <span><strong>Email</strong>{item.email}</span>
+                    <span><strong>Course</strong>{item.course}</span>
+                    <span><strong>Gender</strong>{item.gender}</span>
+                    <button onClick={() => deleteDetail(item)}>Delete</button>
+                    <button onClick={() => editDetails(item)}>Edit</button>
                 </li>
-                <button onClick={(e) => deleteDetail(item)}>Delete</button>
-                <button onClick={(e) => editDetails(item)}>Edit</button>
-               </div>
             ))}
         </ol>
     </>
