@@ -1,0 +1,5 @@
+1. Checked should come first.
+2. While adding the todo there should be a date field should also be saved and from the list I should be able to filter out the todo of any day or of date range. 
+3. Add three stages [Pending,In Progress, Done] and I should also be able to filter the todo based on these filter.
+4. Add a priority field 'Low','Medium','Hard' and based on the priority I should be able to filter out the todo.
+5. 
