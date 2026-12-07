@@ -4,12 +4,10 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  font-family: Arial, sans-serif;
 }
 
 .home h1 {
-  margin-bottom: 10px;
-  font-size: 36px;
+  margin-bottom: 8px;
 }
 
 .home p {
@@ -18,33 +16,34 @@
 
 .buttons {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
-}
-
-.buttons button,
-.page > button {
-  padding: 10px 18px;
-  border: 0;
-  border-radius: 6px;
-  color: #fff;
-  background: #2563eb;
-  font: inherit;
-  cursor: pointer;
-}
-
-.buttons button:hover,
-.page > button:hover {
-  background: #1d4ed8;
+  gap: 12px;
 }
 
 .page {
   padding: 20px;
 }
 
+.buttons button,
+.page > button,
+.todo-container button,
+.student-form > button {
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 5px;
+  color: white;
+  background: #2563eb;
+  cursor: pointer;
+}
+
+.buttons button:hover,
+.page > button:hover,
+.todo-container button:hover,
+.student-form > button:hover {
+  background: #1d4ed8;
+}
+
 .page > button {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .todo-container,
@@ -52,35 +51,33 @@
 .show-data,
 .student-list {
   width: min(760px, 100%);
-  margin-right: auto;
-  margin-left: auto;
+  margin: 0 auto;
+  padding: 18px;
   border: 1px solid #e2e8f0;
-  background: #fff;
+  background: white;
 }
 
 .todo-container,
-.student-container {
-  padding: 24px;
+.student-container,
+.student-list {
+  border-radius: 8px;
 }
 
-.todo-container {
-  border-radius: 12px 12px 0 0;
-}
-
-.todo-container .head {
-  margin-bottom: 16px;
-  text-align: center;
-}
-
-.todo-container h1,
+.todo-container .head,
 .student-container h2 {
-  margin: 0 0 16px;
-  color: #1e293b;
+  margin: 0 0 14px;
+  text-align: center;
 }
 
 .todo-container form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 120px auto;
+  gap: 8px;
+}
+
+.student-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -90,99 +87,11 @@
 .student-form > select {
   width: 100%;
   min-width: 0;
-  height: 44px;
-  padding: 0 12px;
+  height: 42px;
+  padding: 0 10px;
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  background: #fff;
-  font: inherit;
-}
-
-.todo-container button,
-.student-form > button {
-  padding: 0 16px;
-  border: 0;
-  border-radius: 6px;
-  color: #fff;
-  background: #2563eb;
-  font: inherit;
-  cursor: pointer;
-}
-
-.todo-container button:hover,
-.student-form > button:hover {
-  background: #1d4ed8;
-}
-
-.show-data {
-  padding: 16px 20px;
-  border-top: 0;
-  border-radius: 0 0 12px 12px;
-}
-
-.show-data .btn {
-  padding-bottom: 12px;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.show-data .btn button {
-  padding: 7px 12px;
-  border: 0;
-  border-radius: 6px;
-  color: #334155;
-  background: #f1f5f9;
-}
-
-.show-data ol {
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.show-data li {
-  display: grid;
-  grid-template-columns: 18px minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 0;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.show-data li input {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  accent-color: #2563eb;
-}
-
-.show-data li span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.show-data li button,
-.student-list button {
-  padding: 6px 10px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  color: #334155;
-  background: #fff;
-  cursor: pointer;
-}
-
-.show-data li button:hover,
-.student-list button:hover {
-  background: #f1f5f9;
-}
-
-.student-container {
-  border-radius: 12px;
-}
-
-.student-form {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  border-radius: 5px;
+  background: white;
 }
 
 .student-form > input:not([type="radio"]),
@@ -195,28 +104,64 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 12px;
+  padding: 8px 10px;
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  color: #334155;
-  cursor: pointer;
+  border-radius: 5px;
 }
 
-.radio-option input {
+.radio-option input,
+.show-data li input {
   width: 18px;
   height: 18px;
   margin: 0;
   accent-color: #2563eb;
 }
 
-.student-form > button {
-  min-height: 44px;
+.show-data {
+  border-top: 0;
+}
+
+.show-data .btn {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.show-data .btn button {
+  color: #334155;
+  background: #f1f5f9;
+}
+
+.show-data ol {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.show-data li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.show-data li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.show-data li button,
+.student-list button {
+  padding: 6px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
 }
 
 .student-list {
-  margin-top: 20px;
-  padding: 12px 20px;
-  border-radius: 10px;
+  margin-top: 18px;
   list-style: none;
 }
 
@@ -224,15 +169,15 @@
   content: "Student List";
   display: block;
   margin-bottom: 8px;
-  font-weight: 700;
+  font-weight: bold;
 }
 
 .student-list li {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr)) auto auto;
   align-items: center;
-  gap: 10px;
-  padding: 12px 0;
+  gap: 8px;
+  padding: 10px 0;
   border-top: 1px solid #e2e8f0;
 }
 
@@ -241,46 +186,21 @@
   min-width: 0;
   flex-direction: column;
   overflow-wrap: anywhere;
-  color: #334155;
-  font-size: 13px;
 }
 
 .student-list strong {
-  margin-bottom: 4px;
   color: #64748b;
   font-size: 11px;
   text-transform: uppercase;
 }
 
 @media (max-width: 600px) {
-  .todo-container,
-  .student-container {
-    padding: 18px;
-  }
-
   .todo-container form {
     grid-template-columns: 1fr;
   }
 
-  .todo-container form > * {
-    min-height: 44px;
-  }
-
-  .show-data {
-    padding: 14px;
-  }
-
   .show-data li {
     grid-template-columns: 18px minmax(0, 1fr) auto;
-    gap: 8px;
-  }
-
-  .show-data li button:last-child {
-    grid-column: 3;
-  }
-
-  .student-list {
-    padding: 12px;
   }
 
   .student-list li {
